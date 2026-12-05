@@ -21,7 +21,8 @@ function validate(text: string): string {
   if (len < 1 || len > 280 || text.trim() === "") {
     throw new Error(`entry fails gate: ${len} chars`);
   }
-  if (/[\r\n  ]/.test(text)) {
+  const LINE_BREAKS = [0x0a, 0x0d, 0x2028, 0x2029]; // LF, CR, line separator, paragraph separator
+  if ([...text].some((ch) => LINE_BREAKS.includes(ch.codePointAt(0) ?? 0))) {
     throw new Error("entry fails one-line check: contains a line break");
   }
   return text;
